@@ -7,7 +7,7 @@ AI engineer in Milan, studying Computer Science at Politecnico di Milano. So far
 
 - teaching a Telegram agent to work out whether someone's payment actually went through
 - following a single stalled job through Kafka, gRPC and 300+ Kubernetes nodes, in a pile of 600 TB of video
-- deciding where a faint fingerprint ends and the table underneath begins (86% IoU, and later a paper, *Tinysign*)
+- deciding where a faint fingerprint ends and the surface around it begins (86% IoU, and later a paper, *Tinysign*)
 
 These days I'm mostly interested in agents and the software around them: the model, the API, the deployment, and the parts that refuse to behave.
 

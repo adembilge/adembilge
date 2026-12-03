@@ -12,6 +12,4 @@ These days I'm mostly interested in agents and the software around them: the mod
 
 <br/>
 
-<img src="./assets/stats.svg" alt="Contributions, stars, pull requests, repositories contributed to, and streak" width="100%"/>
-
-<img src="./profile-3d-contrib/profile-night-view.svg" alt="3D contribution graph" width="100%"/>
+<img src="./assets/stats.svg" alt="Contributions, stars, pull requests, issues, repositories contributed to, and streak" width="100%"/>

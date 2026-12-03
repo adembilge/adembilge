@@ -37,6 +37,7 @@ async function collect() {
       user(login: $login) {
         createdAt
         pullRequests { totalCount }
+        issues { totalCount }
         repositoriesContributedTo(first: 1, includeUserRepositories: false,
           contributionTypes: [COMMIT, PULL_REQUEST, ISSUE, PULL_REQUEST_REVIEW]) { totalCount }
         repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
@@ -100,6 +101,7 @@ async function collect() {
     stars,
     total,
     prs: u.pullRequests.totalCount,
+    issues: u.issues.totalCount,
     contributedTo: u.repositoriesContributedTo.totalCount,
     current,
     longest,
@@ -164,9 +166,8 @@ function header() {
 <rect width="${W}" height="${H}" rx="18" fill="${C.bg}"/>
 ${dots.join('')}
 <g class="rise">
-<text x="64" y="92" fill="${C.gold}" font-family="${MONO}" font-size="15" letter-spacing="4">FIELD NOTES / WEAK SIGNALS</text>
-<text x="62" y="150" fill="${C.fg}" font-family="${SANS}" font-size="60" font-weight="700" letter-spacing="-1">Adem Bilge</text>
-<text x="64" y="186" fill="${C.weak}" font-family="${SANS}" font-size="21">AI Engineer <tspan fill="${C.blue}">/</tspan> agents, retrieval, vision <tspan fill="${C.blue}">/</tspan> Milan</text>
+<text x="62" y="128" fill="${C.fg}" font-family="${SANS}" font-size="60" font-weight="700" letter-spacing="-1">Adem Bilge</text>
+<text x="64" y="166" fill="${C.weak}" font-family="${SANS}" font-size="21">AI Engineer <tspan fill="${C.blue}">/</tspan> Milan</text>
 </g>
 <path d="${wave}" fill="none" stroke="url(#wg)" stroke-width="7" filter="url(#blur)" class="glow"/>
 <path d="${wave}" fill="none" stroke="url(#wg)" stroke-width="2.2" stroke-linecap="round" class="wave"/>
@@ -180,12 +181,16 @@ function stats(s) {
     { label: 'Total contributions', value: fmt(s.total), note: `since ${s.since}` },
     { label: 'Total stars', value: fmt(s.stars), note: 'on public repos' },
     { label: 'Pull requests', value: fmt(s.prs), note: 'opened, all time' },
+    { label: 'Issues', value: fmt(s.issues), note: 'opened, all time' },
     { label: 'Contributed to', value: fmt(s.contributedTo), note: 'other repositories' },
   ];
-  const tx = 56, ty = 92, tw = 330, th = 118, gap = 22;
+  // Two wide tiles on top, three narrow ones below, both rows the same total width.
+  const tx = 56, ty = 92, th = 118, gap = 22, rowW = 682;
   const tileSvg = tiles
     .map((t, i) => {
-      const x = tx + (i % 2) * (tw + gap), y = ty + Math.floor(i / 2) * (th + gap);
+      const top = i < 2, cols = top ? 2 : 3, k = top ? i : i - 2;
+      const tw = (rowW - gap * (cols - 1)) / cols;
+      const x = tx + k * (tw + gap), y = ty + (top ? 0 : th + gap);
       return `<g class="in" style="animation-delay:${0.15 + i * 0.12}s">
 <rect x="${x}" y="${y}" width="${tw}" height="${th}" rx="12" fill="${C.panel}" stroke="${C.line}"/>
 <rect x="${x}" y="${y + 22}" width="3" height="${th - 44}" rx="1.5" fill="${C.blue}"/>

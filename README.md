@@ -1,14 +1,14 @@
-### Hi, I'm Adem 👋
+### Adem Bilge
 
-AI Engineer in **Milan**, studying Computer Science at **Politecnico di Milano**.
-I build intelligent applications: AI agents, RAG pipelines, and the software and infrastructure around them.
+I build software that can answer a question, use a tool, and do something useful with the result.
+Getting all three to happen reliably is what keeps me busy.
 
-- 🤖 Built a LangChain support agent that resolved **50%** of support queries at Entervia
-- ⚙️ Processed **600+ TB** of video across 400+ Dask workers on a **300+ node** Kubernetes cluster at HAVELSAN
-- 🔬 Fingerprint segmentation at **86% IoU**, and co-author of *Tinysign* (2024)
+AI engineer in Milan, studying Computer Science at Politecnico di Milano. So far, that has meant:
 
-**Stack:** Python · PyTorch · LangChain · FastAPI · PostgreSQL/pgvector · Docker · Kubernetes · AWS · TypeScript
+- teaching a Telegram agent to work out whether someone's payment actually went through
+- following a single stalled job through Kafka, gRPC and 300+ Kubernetes nodes, in a pile of 600 TB of video
+- deciding where a faint fingerprint ends and the table underneath begins (86% IoU, and later a paper, *Tinysign*)
 
-**Recent projects:** [claude-themes](https://github.com/adembilge/claude-themes) · [herdr-adam](https://github.com/adembilge/herdr-adam) · [PracticaMIA](https://github.com/adembilge/PracticaMIA) · [gaia-research-agent](https://github.com/adembilge/gaia-research-agent)
+These days I'm mostly interested in agents and the software around them: the model, the API, the deployment, and the parts that refuse to behave.
 
-🌐 [adembilge.dev](https://adembilge.dev) · 💼 [LinkedIn](https://www.linkedin.com/in/adembilge/)
+[adembilge.dev](https://adembilge.dev) · [LinkedIn](https://www.linkedin.com/in/adembilge/)

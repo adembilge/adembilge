@@ -2,7 +2,7 @@
 
 I build software that can answer a question, use a tool, and do something useful with the result.
 
-These days I'm mostly interested in agents and the software around themç
+These days I'm mostly interested in agents and the software around them.
 
 **Stack:** Python · PyTorch · LangChain · FastAPI · PostgreSQL/pgvector · Docker · Kubernetes · AWS
 

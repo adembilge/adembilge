@@ -274,7 +274,7 @@ ${s.rim}`;
 function stats(s) {
   const W = 1280, H = 312;
   const sf = surface(W, H, { seed: 11, stars: 46, delay: 3 });
-  const label = (x, y, t, anchor = 'start') => `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${C.goldHi}" font-family="${SANS}" font-size="13" font-weight="600" letter-spacing="2">${esc(t.toUpperCase())}</text>`;
+  const label = (x, y, t, anchor = 'start') => `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${C.goldHi}" font-family="${SANS}" font-size="15.5" font-weight="600" letter-spacing="1.2">${esc(t.toUpperCase())}</text>`;
   const rule = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-opacity=".08"/>`;
 
   const tiles = [
@@ -284,11 +284,11 @@ function stats(s) {
     { label: 'Issues', value: fmt(s.issues), note: 'opened, all time' },
   ]
     .map((t, i) => {
-      const x = 450 + (i % 2) * 190, y = 48 + Math.floor(i / 2) * 84;
+      const x = 438 + (i % 2) * 188, y = 40 + Math.floor(i / 2) * 94;
       return `<g class="in" style="animation-delay:${0.2 + i * 0.12}s">
 ${label(x, y, t.label)}
-<text x="${x - 2}" y="${y + 36}" fill="${C.fg}" font-family="${SERIF}" font-size="36">${esc(t.value)}</text>
-<text x="${x}" y="${y + 55}" fill="${C.soft}" font-family="${SANS}" font-size="12">${esc(t.note)}</text>
+<text x="${x - 2}" y="${y + 39}" fill="#fff" font-family="${SERIF}" font-size="40">${esc(t.value)}</text>
+<text x="${x}" y="${y + 62}" fill="${C.soft}" font-family="${SANS}" font-size="14.5">${esc(t.note)}</text>
 </g>`;
     })
     .join('\n');
@@ -320,21 +320,18 @@ ${label(x, y, t.label)}
 .arc{stroke-dasharray:${circ.toFixed(1)};stroke-dashoffset:${(circ * (1 - ratio)).toFixed(1)};animation:arc 1.8s cubic-bezier(.2,.7,.2,1) .4s both}
 .tick{opacity:.18;animation:tick 6s linear infinite}
 .col{transform-box:fill-box;transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.7,.2,1) both,ripple 4.7s ease-in-out infinite}
-.sheen{animation:sheen 8s ease-in-out infinite}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
 @keyframes arc{from{stroke-dashoffset:${circ.toFixed(1)}}}
 @keyframes tick{0%{opacity:.95}18%,100%{opacity:.18}}
 @keyframes grow{from{transform:scaleY(0)}}
-@keyframes ripple{0%,14%,100%{filter:brightness(1)}7%{filter:brightness(1.9)}}
-@keyframes sheen{0%{transform:translateX(-300px)}55%,100%{transform:translateX(560px)}}`;
+@keyframes ripple{0%,14%,100%{filter:brightness(1)}7%{filter:brightness(1.9)}}`;
   const total = (fill) => `<text x="60" y="136" fill="${fill}" font-family="${SERIF}" font-size="86" letter-spacing="-3">${esc(fmt(s.total))}</text>`;
   const defs = `${sf.defs}
 <linearGradient id="bar" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${base - sh}" y2="${base}"><stop offset="0" stop-color="${C.goldHi}"/><stop offset=".55" stop-color="${C.gold}"/><stop offset="1" stop-color="#5b4a31"/></linearGradient>
-<linearGradient id="light" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<clipPath id="total">${total('#000')}</clipPath>`;
+`;
   const body = `${sf.back}
-<g class="in">${label(64, 48, 'Total contributions')}${total('url(#gold)')}<g clip-path="url(#total)"><g class="sheen"><rect x="0" y="54" width="110" height="104" fill="url(#light)" opacity=".8"/></g></g>
-<text x="64" y="170" fill="${C.soft}" font-family="${SERIF}" font-style="italic" font-size="18">since ${esc(s.since)}</text></g>
+<g class="in">${label(64, 48, 'Total contributions')}${total('#fff')}
+<text x="64" y="170" fill="${C.soft}" font-family="${SERIF}" font-style="italic" font-size="21">since ${esc(s.since)}</text></g>
 ${rule(406, 36, 406, 192)}
 ${tiles}
 ${rule(810, 36, 810, 192)}
@@ -342,12 +339,12 @@ ${rule(810, 36, 810, 192)}
 ${ticks.join('')}
 <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="5"/>
 <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" transform="rotate(-90 ${cx} ${cy})" class="arc"/>
-<text x="${cx}" y="${cy + 9}" text-anchor="middle" fill="${C.fg}" font-family="${SERIF}" font-size="40">${s.current.len}</text>
+<text x="${cx}" y="${cy + 9}" text-anchor="middle" fill="#fff" font-family="${SERIF}" font-size="42">${s.current.len}</text>
 <text x="${cx}" y="${cy + 28}" text-anchor="middle" fill="${C.goldHi}" font-family="${SANS}" font-size="10" font-weight="600" letter-spacing="2">DAY STREAK</text>
 </g>
 <g class="in" style="animation-delay:.55s">
 ${label(1066, 101, 'Longest')}
-<text x="1066" y="136" fill="${C.goldHi}" font-family="${SERIF}" font-size="28">${s.longest.len} days</text>
+<text x="1066" y="141" fill="#fff" font-family="${SERIF}" font-size="34">${s.longest.len} days</text>
 </g>
 ${rule(64, 214, 1216, 214)}
 ${bars}

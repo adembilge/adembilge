@@ -137,7 +137,6 @@ async function topProjects() {
 }
 
 const fmt = (n) => n.toLocaleString('en-US');
-const fmtDate = (s) => (s ? new Date(s + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 // Smooth path through points (Catmull-Rom to Bezier).
@@ -196,7 +195,7 @@ ${body}
 </svg>`;
 
 function header() {
-  const W = 1280, H = 300;
+  const W = 1280, H = 244;
   const s = surface(W, H, { seed: 41, stars: 70 });
 
   // Silk ribbons along the lower third.
@@ -205,13 +204,13 @@ function header() {
     const pts = [];
     for (let k = -2; k <= 14; k++) {
       const x = (k / 12) * W;
-      pts.push([x, 258 + Math.sin(k * 0.82 + n * 0.17) * (17 + n * 1.2) + n * 2.4 - 16]);
+      pts.push([x, 211 + Math.sin(k * 0.82 + n * 0.17) * (17 + n * 1.2) + n * 2.4 - 16]);
     }
     ribbons.push(`<path d="${smooth(pts)}" fill="none" stroke="url(#silk)" stroke-width=".8" opacity="${(0.12 + (n % 7) * 0.055).toFixed(2)}" class="sway" style="animation-delay:-${(n * 0.45).toFixed(2)}s"/>`);
   }
 
   // Orbit system: a core with agents circling it on tilted rings.
-  const cx = 985, cy = 142;
+  const cx = 985, cy = 114;
   const orbits = [
     { rx: 112, ry: 38, rot: -18, dur: 9, color: C.goldHi, r: 4.5 },
     { rx: 168, ry: 62, rot: 14, dur: 15, color: C.ice, r: 3.6 },
@@ -220,7 +219,7 @@ function header() {
     .map((o, i) => {
       const path = `M${-o.rx},0 a${o.rx},${o.ry} 0 1,0 ${2 * o.rx},0 a${o.rx},${o.ry} 0 1,0 ${-2 * o.rx},0`;
       const body = (begin) => `<g><animateMotion dur="${o.dur}s" begin="-${begin}s" repeatCount="indefinite" path="${path}"/><circle r="${o.r * 3.4}" fill="${o.color}" opacity=".14"/><circle r="${o.r}" fill="${o.color}"/></g>`;
-      return `<g transform="translate(${cx} ${cy}) scale(.95 .82) rotate(${o.rot})">
+      return `<g transform="translate(${cx} ${cy}) scale(.95 .74) rotate(${o.rot})">
 <path d="${path}" fill="none" stroke="url(#ring)" stroke-width="1"/>
 <path d="${path}" pathLength="1000" fill="none" stroke="${o.color}" stroke-width="1.3" stroke-linecap="round" opacity=".7" class="arc" style="animation-duration:${o.dur * 0.8}s"/>
 ${body(i * 2.1)}${i ? body(i * 2.1 + o.dur / 2) : ''}
@@ -230,9 +229,9 @@ ${body(i * 2.1)}${i ? body(i * 2.1 + o.dur / 2) : ''}
 
   const lines = ['Building agents that use tools.', 'Shipping the software around LLMs.', 'Turning ideas into code.'];
   const typed = lines
-    .map((t, i) => `<text class="line" style="animation-delay:${i * 4}s" x="82" y="204" fill="${C.soft}" font-family="${SERIF}" font-style="italic" font-size="23">${esc(t)}</text>`)
+    .map((t, i) => `<text class="line" style="animation-delay:${i * 4}s" x="82" y="170" fill="${C.soft}" font-family="${SERIF}" font-style="italic" font-size="23">${esc(t)}</text>`)
     .join('');
-  const name = (fill, extra = '') => `<text x="76" y="150" fill="${fill}" font-family="${SERIF}" font-size="84" letter-spacing="-2" ${extra}>Adem Bilge</text>`;
+  const name = (fill, extra = '') => `<text x="76" y="116" fill="${fill}" font-family="${SERIF}" font-size="84" letter-spacing="-2" ${extra}>Adem Bilge</text>`;
 
   const css = `${s.css}
 .sway{animation:sway 7s ease-in-out infinite alternate}
@@ -266,8 +265,7 @@ ${orbits}
 <circle class="wave" cx="${cx}" cy="${cy}" r="20" fill="none" stroke="${C.goldHi}" style="animation-delay:2s"/>
 <circle class="core" cx="${cx}" cy="${cy}" r="15" fill="url(#sun)"/>
 </g>
-<g class="rise"><line x1="80" y1="58" x2="124" y2="58" stroke="url(#gold)" stroke-width="1.5"/><text x="138" y="63" fill="${C.gold}" font-family="${SANS}" font-size="14" letter-spacing="5">AI ENGINEER · MILAN</text></g>
-<g class="rise d1">${name('url(#metal)')}<g clip-path="url(#name)"><g class="sheen"><rect x="40" y="60" width="150" height="125" fill="url(#light)"/></g></g></g>
+<g class="rise d1">${name('url(#metal)')}<g clip-path="url(#name)"><g class="sheen"><rect x="40" y="30" width="150" height="120" fill="url(#light)"/></g></g></g>
 <g class="rise d2">${typed}</g>
 ${s.rim}`;
   return svgDoc(W, H, 'Adem Bilge, AI Engineer in Milan', css, defs, body);
@@ -305,7 +303,6 @@ ${label(x, y, t.label)}
     const r1 = r + 13, r2 = r + (k % 6 === 0 ? 22 : 17);
     ticks.push(`<line x1="${(cx + r1 * Math.cos(a)).toFixed(1)}" y1="${(cy + r1 * Math.sin(a)).toFixed(1)}" x2="${(cx + r2 * Math.cos(a)).toFixed(1)}" y2="${(cy + r2 * Math.sin(a)).toFixed(1)}" stroke="${C.gold}" class="tick" style="animation-delay:-${((72 - k) / 12).toFixed(2)}s"/>`);
   }
-  const longRange = s.longest.len ? `${fmtDate(s.longest.start)} – ${fmtDate(s.longest.end)}` : '';
 
   // Last 52 weeks as slender columns.
   const sx = 64, sw = 1152, base = 276, sh = 46;
@@ -322,13 +319,11 @@ ${label(x, y, t.label)}
 .in{animation:in .9s cubic-bezier(.2,.7,.2,1) both}
 .arc{stroke-dasharray:${circ.toFixed(1)};stroke-dashoffset:${(circ * (1 - ratio)).toFixed(1)};animation:arc 1.8s cubic-bezier(.2,.7,.2,1) .4s both}
 .tick{opacity:.18;animation:tick 6s linear infinite}
-.orbit{transform-origin:${cx}px ${cy}px;animation:spin 7s linear infinite}
 .col{transform-box:fill-box;transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.7,.2,1) both,ripple 4.7s ease-in-out infinite}
 .sheen{animation:sheen 8s ease-in-out infinite}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
 @keyframes arc{from{stroke-dashoffset:${circ.toFixed(1)}}}
 @keyframes tick{0%{opacity:.95}18%,100%{opacity:.18}}
-@keyframes spin{to{transform:rotate(360deg)}}
 @keyframes grow{from{transform:scaleY(0)}}
 @keyframes ripple{0%,14%,100%{filter:brightness(1)}7%{filter:brightness(1.9)}}
 @keyframes sheen{0%{transform:translateX(-300px)}55%,100%{transform:translateX(560px)}}`;
@@ -347,14 +342,12 @@ ${rule(810, 36, 810, 192)}
 ${ticks.join('')}
 <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="5"/>
 <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" transform="rotate(-90 ${cx} ${cy})" class="arc"/>
-<g class="orbit"><circle cx="${cx}" cy="${cy - r}" r="10" fill="${C.goldHi}" opacity=".18"/><circle cx="${cx}" cy="${cy - r}" r="3" fill="#fff"/></g>
 <text x="${cx}" y="${cy + 9}" text-anchor="middle" fill="${C.fg}" font-family="${SERIF}" font-size="40">${s.current.len}</text>
 <text x="${cx}" y="${cy + 28}" text-anchor="middle" fill="${C.goldHi}" font-family="${SANS}" font-size="10" font-weight="600" letter-spacing="2">DAY STREAK</text>
 </g>
 <g class="in" style="animation-delay:.55s">
-${label(1066, 90, 'Longest')}
-<text x="1066" y="123" fill="${C.goldHi}" font-family="${SERIF}" font-size="28">${s.longest.len} days</text>
-<text x="1066" y="146" fill="${C.soft}" font-family="${SANS}" font-size="12">${esc(longRange)}</text>
+${label(1066, 101, 'Longest')}
+<text x="1066" y="136" fill="${C.goldHi}" font-family="${SERIF}" font-size="28">${s.longest.len} days</text>
 </g>
 ${rule(64, 214, 1216, 214)}
 ${bars}

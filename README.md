@@ -27,7 +27,7 @@
 
 <picture><img src="./assets/title-stack.svg" alt="Tech Stack" width="100%"/></picture>
 
-<picture><img src="./assets/stack.svg" alt="Python, TypeScript, PyTorch, LangChain, FastAPI, PostgreSQL, pgvector, Docker, Kubernetes, AWS" width="100%"/></picture>
+<picture><img src="./assets/stack.svg" alt="Python, PyTorch, LangChain, FastAPI, PostgreSQL, Docker, Kubernetes, AWS" width="100%"/></picture>
 
 <br/>
 

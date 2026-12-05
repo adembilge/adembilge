@@ -121,7 +121,7 @@ async function topProjects() {
       `query($q: String!, $after: String) {
         search(query: $q, type: ISSUE, first: 100, after: $after) {
           pageInfo { hasNextPage endCursor }
-          nodes { ... on PullRequest { repository { owner { avatarUrl(size: 96) } nameWithOwner description stargazerCount forkCount primaryLanguage { name color } } } }
+          nodes { ... on PullRequest { repository { owner { avatarUrl(size: 96) } nameWithOwner stargazerCount forkCount primaryLanguage { name color } } } }
         }
       }`,
       { q: `author:${LOGIN} -user:${LOGIN} is:pr is:merged is:public`, after },
@@ -156,7 +156,7 @@ function random(seed) {
   return () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 }
 
-// Shared surface: obsidian card, drifting light, fine grain of stars, hairline border with a travelling glint.
+// Shared surface: obsidian card, drifting light, fine grain of stars, hairline border.
 function surface(W, H, { rx = 22, seed = 3, stars = 40, delay = 0 } = {}) {
   const rnd = random(seed);
   const dust = [];
@@ -166,11 +166,9 @@ function surface(W, H, { rx = 22, seed = 3, stars = 40, delay = 0 } = {}) {
   const css = `.tw{opacity:0;animation:tw 5s ease-in-out infinite}
 .a1{animation:a1 16s ease-in-out infinite alternate}
 .a2{animation:a2 21s ease-in-out infinite alternate}
-.glint{stroke-dasharray:130 870;animation:run 9s linear -${delay}s infinite}
 @keyframes tw{0%,100%{opacity:0}50%{opacity:.65}}
 @keyframes a1{to{transform:translate(${(W * 0.16).toFixed(0)}px,${(H * 0.14).toFixed(0)}px)}}
-@keyframes a2{to{transform:translate(-${(W * 0.18).toFixed(0)}px,-${(H * 0.12).toFixed(0)}px)}}
-@keyframes run{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}`;
+@keyframes a2{to{transform:translate(-${(W * 0.18).toFixed(0)}px,-${(H * 0.12).toFixed(0)}px)}}`;
   const defs = `<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1118"/><stop offset=".55" stop-color="${C.bg}"/><stop offset="1" stop-color="#0c0b10"/></linearGradient>
 <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.gold}" stop-opacity=".55"/><stop offset=".3" stop-color="#fff" stop-opacity=".09"/><stop offset=".75" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="${C.ice}" stop-opacity=".4"/></linearGradient>
 <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d6f3f"/><stop offset=".45" stop-color="${C.goldHi}"/><stop offset="1" stop-color="${C.gold}"/></linearGradient>
@@ -183,8 +181,7 @@ function surface(W, H, { rx = 22, seed = 3, stars = 40, delay = 0 } = {}) {
 <ellipse class="a2" cx="${W * 0.92}" cy="${H}" rx="${W * 0.38}" ry="${H * 0.8}" fill="url(#warm)"/>
 ${dust.join('')}
 </g>`;
-  const rim = `<rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="${rx}" fill="none" stroke="url(#rim)" stroke-width="1.2"/>
-<rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="${rx}" pathLength="1000" fill="none" stroke="${C.goldHi}" stroke-width="1.4" stroke-linecap="round" opacity=".75" class="glint"/>`;
+  const rim = `<rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="${rx}" fill="none" stroke="url(#rim)" stroke-width="1.2"/>`;
   return { css, defs, back, rim };
 }
 
@@ -199,7 +196,7 @@ ${body}
 </svg>`;
 
 function header() {
-  const W = 1280, H = 400;
+  const W = 1280, H = 300;
   const s = surface(W, H, { seed: 41, stars: 70 });
 
   // Silk ribbons along the lower third.
@@ -208,13 +205,13 @@ function header() {
     const pts = [];
     for (let k = -2; k <= 14; k++) {
       const x = (k / 12) * W;
-      pts.push([x, 346 + Math.sin(k * 0.82 + n * 0.17) * (24 + n * 1.6) + n * 3.2 - 22]);
+      pts.push([x, 258 + Math.sin(k * 0.82 + n * 0.17) * (17 + n * 1.2) + n * 2.4 - 16]);
     }
     ribbons.push(`<path d="${smooth(pts)}" fill="none" stroke="url(#silk)" stroke-width=".8" opacity="${(0.12 + (n % 7) * 0.055).toFixed(2)}" class="sway" style="animation-delay:-${(n * 0.45).toFixed(2)}s"/>`);
   }
 
   // Orbit system: a core with agents circling it on tilted rings.
-  const cx = 985, cy = 188;
+  const cx = 985, cy = 142;
   const orbits = [
     { rx: 112, ry: 38, rot: -18, dur: 9, color: C.goldHi, r: 4.5 },
     { rx: 168, ry: 62, rot: 14, dur: 15, color: C.ice, r: 3.6 },
@@ -223,7 +220,7 @@ function header() {
     .map((o, i) => {
       const path = `M${-o.rx},0 a${o.rx},${o.ry} 0 1,0 ${2 * o.rx},0 a${o.rx},${o.ry} 0 1,0 ${-2 * o.rx},0`;
       const body = (begin) => `<g><animateMotion dur="${o.dur}s" begin="-${begin}s" repeatCount="indefinite" path="${path}"/><circle r="${o.r * 3.4}" fill="${o.color}" opacity=".14"/><circle r="${o.r}" fill="${o.color}"/></g>`;
-      return `<g transform="translate(${cx} ${cy}) rotate(${o.rot})">
+      return `<g transform="translate(${cx} ${cy}) scale(.95 .82) rotate(${o.rot})">
 <path d="${path}" fill="none" stroke="url(#ring)" stroke-width="1"/>
 <path d="${path}" pathLength="1000" fill="none" stroke="${o.color}" stroke-width="1.3" stroke-linecap="round" opacity=".7" class="arc" style="animation-duration:${o.dur * 0.8}s"/>
 ${body(i * 2.1)}${i ? body(i * 2.1 + o.dur / 2) : ''}
@@ -233,9 +230,9 @@ ${body(i * 2.1)}${i ? body(i * 2.1 + o.dur / 2) : ''}
 
   const lines = ['Building agents that use tools.', 'Shipping the software around LLMs.', 'Turning ideas into code.'];
   const typed = lines
-    .map((t, i) => `<text class="line" style="animation-delay:${i * 4}s" x="82" y="270" fill="${C.soft}" font-family="${SERIF}" font-style="italic" font-size="23">${esc(t)}</text>`)
+    .map((t, i) => `<text class="line" style="animation-delay:${i * 4}s" x="82" y="204" fill="${C.soft}" font-family="${SERIF}" font-style="italic" font-size="23">${esc(t)}</text>`)
     .join('');
-  const name = (fill, extra = '') => `<text x="76" y="190" fill="${fill}" font-family="${SERIF}" font-size="96" letter-spacing="-2" ${extra}>Adem Bilge</text>`;
+  const name = (fill, extra = '') => `<text x="76" y="150" fill="${fill}" font-family="${SERIF}" font-size="84" letter-spacing="-2" ${extra}>Adem Bilge</text>`;
 
   const css = `${s.css}
 .sway{animation:sway 7s ease-in-out infinite alternate}
@@ -246,6 +243,7 @@ ${body(i * 2.1)}${i ? body(i * 2.1 + o.dur / 2) : ''}
 .line{opacity:0;animation:cycle 12s infinite both}
 .rise{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
 .d1{animation-delay:.15s}.d2{animation-delay:.3s}
+@keyframes run{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
 @keyframes sway{to{transform:translate(-46px,12px)}}
 @keyframes core{50%{transform:scale(1.18)}}
 @keyframes wave{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(4.2)}}
@@ -268,17 +266,17 @@ ${orbits}
 <circle class="wave" cx="${cx}" cy="${cy}" r="20" fill="none" stroke="${C.goldHi}" style="animation-delay:2s"/>
 <circle class="core" cx="${cx}" cy="${cy}" r="15" fill="url(#sun)"/>
 </g>
-<g class="rise"><line x1="80" y1="86" x2="124" y2="86" stroke="url(#gold)" stroke-width="1.5"/><text x="138" y="91" fill="${C.gold}" font-family="${SANS}" font-size="14" letter-spacing="5">AI ENGINEER · MILAN</text></g>
-<g class="rise d1">${name('url(#metal)')}<g clip-path="url(#name)"><g class="sheen"><rect x="40" y="90" width="150" height="140" fill="url(#light)"/></g></g></g>
+<g class="rise"><line x1="80" y1="58" x2="124" y2="58" stroke="url(#gold)" stroke-width="1.5"/><text x="138" y="63" fill="${C.gold}" font-family="${SANS}" font-size="14" letter-spacing="5">AI ENGINEER · MILAN</text></g>
+<g class="rise d1">${name('url(#metal)')}<g clip-path="url(#name)"><g class="sheen"><rect x="40" y="60" width="150" height="125" fill="url(#light)"/></g></g></g>
 <g class="rise d2">${typed}</g>
 ${s.rim}`;
   return svgDoc(W, H, 'Adem Bilge, AI Engineer in Milan', css, defs, body);
 }
 
 function stats(s) {
-  const W = 1280, H = 460;
+  const W = 1280, H = 312;
   const sf = surface(W, H, { seed: 11, stars: 46, delay: 3 });
-  const label = (x, y, t, anchor = 'start') => `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${C.weak}" font-family="${SANS}" font-size="12" letter-spacing="3">${esc(t.toUpperCase())}</text>`;
+  const label = (x, y, t, anchor = 'start') => `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${C.goldHi}" font-family="${SANS}" font-size="13" font-weight="600" letter-spacing="2">${esc(t.toUpperCase())}</text>`;
   const rule = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-opacity=".08"/>`;
 
   const tiles = [
@@ -288,17 +286,17 @@ function stats(s) {
     { label: 'Issues', value: fmt(s.issues), note: 'opened, all time' },
   ]
     .map((t, i) => {
-      const x = 450 + (i % 2) * 190, y = 72 + Math.floor(i / 2) * 112;
+      const x = 450 + (i % 2) * 190, y = 48 + Math.floor(i / 2) * 84;
       return `<g class="in" style="animation-delay:${0.2 + i * 0.12}s">
 ${label(x, y, t.label)}
-<text x="${x - 2}" y="${y + 48}" fill="${C.fg}" font-family="${SERIF}" font-size="42">${esc(t.value)}</text>
-<text x="${x}" y="${y + 70}" fill="${C.weak}" font-family="${SANS}" font-size="12" opacity=".75">${esc(t.note)}</text>
+<text x="${x - 2}" y="${y + 36}" fill="${C.fg}" font-family="${SERIF}" font-size="36">${esc(t.value)}</text>
+<text x="${x}" y="${y + 55}" fill="${C.soft}" font-family="${SANS}" font-size="12">${esc(t.note)}</text>
 </g>`;
     })
     .join('\n');
 
   // Streak dial.
-  const cx = 944, cy = 156, r = 76;
+  const cx = 944, cy = 112, r = 58;
   const circ = 2 * Math.PI * r;
   const ratio = s.longest.len ? Math.min(1, s.current.len / s.longest.len) : 0;
   const ticks = [];
@@ -307,11 +305,10 @@ ${label(x, y, t.label)}
     const r1 = r + 13, r2 = r + (k % 6 === 0 ? 22 : 17);
     ticks.push(`<line x1="${(cx + r1 * Math.cos(a)).toFixed(1)}" y1="${(cy + r1 * Math.sin(a)).toFixed(1)}" x2="${(cx + r2 * Math.cos(a)).toFixed(1)}" y2="${(cy + r2 * Math.sin(a)).toFixed(1)}" stroke="${C.gold}" class="tick" style="animation-delay:-${((72 - k) / 12).toFixed(2)}s"/>`);
   }
-  const curRange = s.current.len ? `${fmtDate(s.current.start)} – ${fmtDate(s.current.end)}` : 'starts with the next commit';
   const longRange = s.longest.len ? `${fmtDate(s.longest.start)} – ${fmtDate(s.longest.end)}` : '';
 
   // Last 52 weeks as slender columns.
-  const sx = 64, sw = 1152, base = 410, sh = 74;
+  const sx = 64, sw = 1152, base = 276, sh = 46;
   const max = Math.max(1, ...s.weekly);
   const step = sw / Math.max(1, s.weekly.length);
   const bars = s.weekly
@@ -335,53 +332,35 @@ ${label(x, y, t.label)}
 @keyframes grow{from{transform:scaleY(0)}}
 @keyframes ripple{0%,14%,100%{filter:brightness(1)}7%{filter:brightness(1.9)}}
 @keyframes sheen{0%{transform:translateX(-300px)}55%,100%{transform:translateX(560px)}}`;
-  const total = (fill) => `<text x="60" y="190" fill="${fill}" font-family="${SERIF}" font-size="104" letter-spacing="-3">${esc(fmt(s.total))}</text>`;
+  const total = (fill) => `<text x="60" y="136" fill="${fill}" font-family="${SERIF}" font-size="86" letter-spacing="-3">${esc(fmt(s.total))}</text>`;
   const defs = `${sf.defs}
 <linearGradient id="bar" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${base - sh}" y2="${base}"><stop offset="0" stop-color="${C.goldHi}"/><stop offset=".55" stop-color="${C.gold}"/><stop offset="1" stop-color="#5b4a31"/></linearGradient>
 <linearGradient id="light" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <clipPath id="total">${total('#000')}</clipPath>`;
   const body = `${sf.back}
-<g class="in">${label(64, 72, 'Total contributions')}${total('url(#gold)')}<g clip-path="url(#total)"><g class="sheen"><rect x="0" y="90" width="110" height="130" fill="url(#light)" opacity=".8"/></g></g>
-<text x="64" y="232" fill="${C.soft}" font-family="${SERIF}" font-style="italic" font-size="18">since ${esc(s.since)}</text></g>
-${rule(406, 60, 406, 262)}
+<g class="in">${label(64, 48, 'Total contributions')}${total('url(#gold)')}<g clip-path="url(#total)"><g class="sheen"><rect x="0" y="54" width="110" height="104" fill="url(#light)" opacity=".8"/></g></g>
+<text x="64" y="170" fill="${C.soft}" font-family="${SERIF}" font-style="italic" font-size="18">since ${esc(s.since)}</text></g>
+${rule(406, 36, 406, 192)}
 ${tiles}
-${rule(810, 60, 810, 262)}
+${rule(810, 36, 810, 192)}
 <g class="in" style="animation-delay:.35s">
 ${ticks.join('')}
 <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="5"/>
 <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" transform="rotate(-90 ${cx} ${cy})" class="arc"/>
 <g class="orbit"><circle cx="${cx}" cy="${cy - r}" r="10" fill="${C.goldHi}" opacity=".18"/><circle cx="${cx}" cy="${cy - r}" r="3" fill="#fff"/></g>
-<text x="${cx}" y="${cy + 12}" text-anchor="middle" fill="${C.fg}" font-family="${SERIF}" font-size="52">${s.current.len}</text>
-<text x="${cx}" y="${cy + 36}" text-anchor="middle" fill="${C.weak}" font-family="${SANS}" font-size="10" letter-spacing="3">DAY STREAK</text>
+<text x="${cx}" y="${cy + 9}" text-anchor="middle" fill="${C.fg}" font-family="${SERIF}" font-size="40">${s.current.len}</text>
+<text x="${cx}" y="${cy + 28}" text-anchor="middle" fill="${C.goldHi}" font-family="${SANS}" font-size="10" font-weight="600" letter-spacing="2">DAY STREAK</text>
 </g>
 <g class="in" style="animation-delay:.55s">
-${label(1066, 108, 'Current')}
-<text x="1066" y="131" fill="${C.soft}" font-family="${SANS}" font-size="12">${esc(curRange)}</text>
-${rule(1066, 154, 1216, 154)}
-${label(1066, 186, 'Longest')}
-<text x="1066" y="217" fill="${C.goldHi}" font-family="${SERIF}" font-size="28">${s.longest.len} days</text>
-<text x="1066" y="238" fill="${C.weak}" font-family="${SANS}" font-size="11">${esc(longRange)}</text>
+${label(1066, 90, 'Longest')}
+<text x="1066" y="123" fill="${C.goldHi}" font-family="${SERIF}" font-size="28">${s.longest.len} days</text>
+<text x="1066" y="146" fill="${C.soft}" font-family="${SANS}" font-size="12">${esc(longRange)}</text>
 </g>
-${rule(64, 290, 1216, 290)}
-${label(64, 320, 'Last 52 weeks')}
-<text x="1216" y="320" text-anchor="end" fill="${C.weak}" font-family="${SANS}" font-size="12" letter-spacing="3">PEAK ${max} / WEEK</text>
+${rule(64, 214, 1216, 214)}
 ${bars}
-<text x="1216" y="438" text-anchor="end" fill="${C.weak}" font-family="${SANS}" font-size="11" opacity=".6">updated ${esc(s.updated)}</text>
+<text x="1216" y="298" text-anchor="end" fill="${C.weak}" font-family="${SANS}" font-size="11">updated ${esc(s.updated)}</text>
 ${sf.rim}`;
   return svgDoc(W, H, 'Contribution statistics', css, defs, body);
-}
-
-// Greedy word wrap into at most `max` lines.
-function wrap(text, width, max) {
-  const out = [''];
-  for (const word of String(text || '').split(/\s+/)) {
-    const cur = out[out.length - 1];
-    if (!cur) out[out.length - 1] = word;
-    else if (cur.length + word.length + 1 <= width) out[out.length - 1] = `${cur} ${word}`;
-    else if (out.length < max) out.push(word);
-    else { out[out.length - 1] = `${cur.replace(/[,.;:]$/, '')}…`; break; }
-  }
-  return out;
 }
 
 const short = (n) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : String(n));
@@ -394,35 +373,36 @@ async function dataUri(url) {
 }
 
 function card(r, i, avatar) {
-  const W = 300, H = 210;
-  const sf = surface(W, H, { rx: 16, seed: 101 + i * 13, stars: 9, delay: i * 1.4 });
+  const W = 300, H = 112;
   const [owner, name] = r.nameWithOwner.split('/');
-  const title = wrap(name.replace(/-/g, '- '), 25, 2).map((l) => l.replace(/- /g, '-'));
-  const titleSvg = title
-    .map((l, k) => `<text x="20" y="${92 + k * 23}" fill="${C.fg}" font-family="${SERIF}" font-size="${title.length > 1 ? 19 : 23}">${esc(l)}</text>`)
-    .join('');
-  const dy = 118 + (title.length - 1) * 22;
-  const desc = wrap(r.description, 43, title.length > 1 ? 2 : 3)
-    .map((l, k) => `<text x="20" y="${dy + k * 16}" fill="${C.weak}" font-family="${SANS}" font-size="11.5">${esc(l)}</text>`)
-    .join('');
+  const title = name.length > 27 ? `${name.slice(0, 26)}…` : name;
   const lang = r.primaryLanguage;
-  const css = `${sf.css}
-.dot{animation:dot 2.8s ease-in-out infinite}
-@keyframes dot{50%{opacity:.3}}`;
-  const defs = `${sf.defs}
-<clipPath id="av"><circle cx="36" cy="36" r="16"/></clipPath>`;
-  const body = `${sf.back}
-<image x="20" y="20" width="32" height="32" clip-path="url(#av)" href="${avatar}"/>
-<circle cx="36" cy="36" r="17" fill="none" stroke="url(#gold)" stroke-width="1"/>
-<text x="62" y="40" fill="${C.soft}" font-family="${SANS}" font-size="11.5">${esc(owner.length > 20 ? `${owner.slice(0, 19)}…` : owner)}</text>
-<text x="${W - 20}" y="40" text-anchor="end" fill="${C.fg}" font-family="${SANS}" font-size="12"><tspan fill="${C.goldHi}">★</tspan> ${short(r.stargazerCount)}</text>
-${titleSvg}
-${desc}
-<line x1="20" y1="171" x2="${W - 20}" y2="171" stroke="#fff" stroke-opacity=".08"/>
-${lang ? `<circle cx="24" cy="189" r="4" fill="${lang.color || C.weak}"/><text x="35" y="193" fill="${C.soft}" font-family="${SANS}" font-size="11">${esc(lang.name)}</text>` : ''}
-<circle cx="${W - 98}" cy="189" r="3" fill="${C.goldHi}" class="dot"/>
-<text x="${W - 20}" y="193" text-anchor="end" fill="${C.goldHi}" font-family="${SANS}" font-size="10" letter-spacing="1.6">${r.merged} MERGED</text>
-${sf.rim}`;
+  // Background only: faint ripples spreading from the lower right corner over a slow warm light.
+  const ripples = [0, 1, 2, 3]
+    .map((k) => `<circle cx="${W - 24}" cy="${H - 8}" r="18" fill="none" stroke="${C.gold}" class="ripple" style="animation-delay:-${(k * 2 + i * 0.7).toFixed(1)}s"/>`)
+    .join('');
+  const css = `.ripple{opacity:0;animation:ripple 8s linear infinite}
+.light{animation:light 9s ease-in-out -${i * 1.5}s infinite alternate}
+@keyframes ripple{0%{r:18px;opacity:0}15%{opacity:.22}100%{r:170px;opacity:0}}
+@keyframes light{to{transform:translate(-90px,-26px)}}`;
+  const defs = `<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#11131b"/><stop offset="1" stop-color="${C.bg}"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.gold}" stop-opacity=".45"/><stop offset=".4" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="${C.ice}" stop-opacity=".3"/></linearGradient>
+<radialGradient id="warm"><stop offset="0" stop-color="${C.gold}" stop-opacity=".2"/><stop offset="1" stop-color="${C.gold}" stop-opacity="0"/></radialGradient>
+<clipPath id="card"><rect width="${W}" height="${H}" rx="14"/></clipPath>
+<clipPath id="av"><circle cx="30" cy="30" r="13"/></clipPath>`;
+  const body = `<g clip-path="url(#card)">
+<rect width="${W}" height="${H}" fill="url(#base)"/>
+<ellipse class="light" cx="${W - 30}" cy="${H}" rx="130" ry="80" fill="url(#warm)"/>
+${ripples}
+</g>
+<rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="14" fill="none" stroke="url(#rim)" stroke-width="1.2"/>
+<image x="17" y="17" width="26" height="26" clip-path="url(#av)" href="${avatar}"/>
+<circle cx="30" cy="30" r="14" fill="none" stroke="${C.gold}" stroke-opacity=".7"/>
+<text x="52" y="34" fill="${C.soft}" font-family="${SANS}" font-size="11.5">${esc(owner.length > 22 ? `${owner.slice(0, 21)}…` : owner)}</text>
+<text x="${W - 17}" y="34" text-anchor="end" fill="${C.fg}" font-family="${SANS}" font-size="12"><tspan fill="${C.goldHi}">★</tspan> ${short(r.stargazerCount)}</text>
+<text x="17" y="69" fill="${C.fg}" font-family="${SERIF}" font-size="${title.length > 22 ? 16 : 21}">${esc(title)}</text>
+${lang ? `<circle cx="21" cy="91" r="4" fill="${lang.color || C.weak}"/><text x="32" y="95" fill="${C.soft}" font-family="${SANS}" font-size="11">${esc(lang.name)}</text>` : ''}
+<text x="${W - 17}" y="95" text-anchor="end" fill="${C.goldHi}" font-family="${SANS}" font-size="10" letter-spacing="1.6">${r.merged} MERGED</text>`;
   return svgDoc(W, H, r.nameWithOwner, css, defs, body);
 }
 

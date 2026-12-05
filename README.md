@@ -1,25 +1,21 @@
 <a href="https://adembilge.dev"><img src="./assets/header.svg" alt="Adem Bilge, AI Engineer in Milan" width="100%"/></a>
 
-<br/>
-
 <p align="center">
-  <picture><img src="./assets/icons/youtube.svg" width="44" alt="YouTube" title="YouTube"/></picture>
+  <picture><img src="./assets/icons/youtube.svg" width="38" align="middle" alt="YouTube" title="YouTube"/></picture>
   &#8287;
-  <picture><img src="./assets/icons/instagram.svg" width="44" alt="Instagram" title="Instagram"/></picture>
+  <picture><img src="./assets/icons/instagram.svg" width="38" align="middle" alt="Instagram" title="Instagram"/></picture>
   &#8287;
-  <picture><img src="./assets/icons/tiktok.svg" width="44" alt="TikTok" title="TikTok"/></picture>
+  <picture><img src="./assets/icons/tiktok.svg" width="38" align="middle" alt="TikTok" title="TikTok"/></picture>
   &#8287;
-  <picture><img src="./assets/icons/x.svg" width="44" alt="X" title="X"/></picture>
+  <picture><img src="./assets/icons/x.svg" width="38" align="middle" alt="X" title="X"/></picture>
   &#8287;
-  <picture><img src="./assets/icons/medium.svg" width="44" alt="Medium" title="Medium"/></picture>
+  <picture><img src="./assets/icons/medium.svg" width="38" align="middle" alt="Medium" title="Medium"/></picture>
   &#8287;
-  <picture><img src="./assets/icons/devto.svg" width="44" alt="Dev.to" title="Dev.to"/></picture>
+  <picture><img src="./assets/icons/devto.svg" width="38" align="middle" alt="Dev.to" title="Dev.to"/></picture>
   &#8287;
-  <a href="https://www.linkedin.com/in/adembilge/"><img src="./assets/icons/linkedin.svg" width="44" alt="LinkedIn" title="LinkedIn"/></a>
-</p>
-
-<p align="center">
-  <picture><img src="https://komarev.com/ghpvc/?username=adembilge&label=PROFILE+VISITORS&color=8d6f3f&style=for-the-badge" alt="Profile visitors"/></picture>
+  <a href="https://www.linkedin.com/in/adembilge/"><img src="./assets/icons/linkedin.svg" width="38" align="middle" alt="LinkedIn" title="LinkedIn"/></a>
+  &#8287;&#8287;&#8287;
+  <picture><img align="middle" src="https://komarev.com/ghpvc/?username=adembilge&label=PROFILE+VISITORS&color=8d6f3f&style=for-the-badge" alt="Profile visitors"/></picture>
 </p>
 
 <p align="center">
@@ -33,11 +29,11 @@
 
 <picture><img src="./assets/stack.svg" alt="Python, TypeScript, PyTorch, LangChain, FastAPI, PostgreSQL, pgvector, Docker, Kubernetes, AWS" width="100%"/></picture>
 
-<br/><br/>
+<br/>
 
 <picture><img src="./assets/stats.svg" alt="Contributions, stars, pull requests, issues, repositories contributed to, and streak" width="100%"/></picture>
 
-<br/><br/>
+<br/>
 
 <picture><img src="./assets/title-projects.svg" alt="Top Projects I've Contributed To" width="100%"/></picture>
 

@@ -41,11 +41,11 @@
 <p align="center">
   <a href="https://github.com/michael-denyer/pstack-claude/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-1.svg" width="32%" alt="michael-denyer/pstack-claude"/></a>
   <a href="https://github.com/sftwrdotdev/Markpad/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-2.svg" width="32%" alt="sftwrdotdev/Markpad"/></a>
-  <a href="https://github.com/MustacheCase/zanadir/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-3.svg" width="32%" alt="MustacheCase/zanadir"/></a>
+  <a href="https://github.com/obielin/skillshield/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-3.svg" width="32%" alt="obielin/skillshield"/></a>
 </p>
 <p align="center">
-  <a href="https://github.com/escoffier-labs/brigadestack/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-4.svg" width="32%" alt="escoffier-labs/brigadestack"/></a>
-  <a href="https://github.com/nikhilb2/simple-invoicing-free-gst-billing-software/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-5.svg" width="32%" alt="nikhilb2/simple-invoicing-free-gst-billing-software"/></a>
-  <a href="https://github.com/loophalt/loophalt/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-6.svg" width="32%" alt="loophalt/loophalt"/></a>
+  <a href="https://github.com/MustacheCase/zanadir/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-4.svg" width="32%" alt="MustacheCase/zanadir"/></a>
+  <a href="https://github.com/escoffier-labs/brigadestack/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-5.svg" width="32%" alt="escoffier-labs/brigadestack"/></a>
+  <a href="https://github.com/nikhilb2/simple-invoicing-free-gst-billing-software/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-6.svg" width="32%" alt="nikhilb2/simple-invoicing-free-gst-billing-software"/></a>
 </p>
 <!-- projects:end -->

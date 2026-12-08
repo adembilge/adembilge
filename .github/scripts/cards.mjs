@@ -1,8 +1,7 @@
 // Generates assets/header.svg, assets/stats.svg and assets/project-*.svg from the GitHub GraphQL API,
 // and rewrites the project grid in README.md.
 // Usage: GITHUB_TOKEN=... PROFILE_USER=... node .github/scripts/cards.mjs
-import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const TOKEN = process.env.GITHUB_TOKEN;
 const LOGIN = process.env.PROFILE_USER || 'adembilge';
@@ -397,11 +396,12 @@ ${lang ? `<circle cx="21" cy="91" r="4" fill="${lang.color || C.weak}"/><text x=
   return svgDoc(W, H, r.nameWithOwner, css, defs, body);
 }
 
+// Named after the repository: browsers cache images by path, so a reused name would show the old card.
+const cardFile = (r) => `project-${r.nameWithOwner.replace('/', '--')}.svg`;
+
 // Two rows of three cards, written between the markers in README.md.
 function grid(list) {
-  // A changed card gets a new URL, so browsers do not keep showing the cached one.
-  const version = (i) => createHash('sha1').update(readFileSync(`assets/project-${i + 1}.svg`)).digest('hex').slice(0, 8);
-  const cell = (r, i) => `  <a href="https://github.com/${r.nameWithOwner}/pulls?q=is%3Apr+is%3Amerged+author%3A${LOGIN}"><img src="./assets/project-${i + 1}.svg?v=${version(i)}" width="32%" alt="${r.nameWithOwner}"/></a>`;
+  const cell = (r) => `  <a href="https://github.com/${r.nameWithOwner}/pulls?q=is%3Apr+is%3Amerged+author%3A${LOGIN}"><img src="./assets/${cardFile(r)}" width="32%" alt="${r.nameWithOwner}"/></a>`;
   const cells = list.map(cell);
   const rows = [cells.slice(0, 3), cells.slice(3, 6)].filter((row) => row.length);
   return rows.map((row) => `<p align="center">\n${row.join('\n')}\n</p>`).join('\n');
@@ -415,8 +415,8 @@ mkdirSync('assets', { recursive: true });
 const still = (svg) => (process.env.PREVIEW ? svg.replace('</style>', '*{animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important}</style>') : svg);
 writeFileSync('assets/header.svg', still(header()));
 writeFileSync('assets/stats.svg', still(stats(data)));
-for (let i = 0; i < 6; i++) rmSync(`assets/project-${i + 1}.svg`, { force: true });
-projects.forEach((r, i) => writeFileSync(`assets/project-${i + 1}.svg`, still(card(r, i, avatars[i]))));
+for (const f of readdirSync('assets')) if (f.startsWith('project-')) rmSync(`assets/${f}`);
+projects.forEach((r, i) => writeFileSync(`assets/${cardFile(r)}`, still(card(r, i, avatars[i]))));
 const readme = readFileSync('README.md', 'utf8');
 const marked = /(<!-- projects:start -->)[\s\S]*?(<!-- projects:end -->)/;
 if (!marked.test(readme)) throw new Error('README.md is missing the project markers');

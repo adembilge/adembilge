@@ -37,12 +37,12 @@
 <line x1="406" y1="36" x2="406" y2="192" stroke="#fff" stroke-opacity=".08"/>
 <g class="in" style="animation-delay:0.2s">
 <text x="438" y="40" text-anchor="start" fill="#f0d9a8" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600" letter-spacing="1.2">PULL REQUESTS</text>
-<text x="436" y="79" fill="#fff" font-family="'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="40">379</text>
+<text x="436" y="79" fill="#fff" font-family="'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="40">383</text>
 <text x="438" y="102" fill="#c9c5bb" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14.5">opened, all time</text>
 </g>
 <g class="in" style="animation-delay:0.32s">
 <text x="626" y="40" text-anchor="start" fill="#f0d9a8" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600" letter-spacing="1.2">CONTRIBUTED TO</text>
-<text x="624" y="79" fill="#fff" font-family="'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="40">50</text>
+<text x="624" y="79" fill="#fff" font-family="'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="40">51</text>
 <text x="626" y="102" fill="#c9c5bb" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14.5">other repositories</text>
 </g>
 <g class="in" style="animation-delay:0.44s">

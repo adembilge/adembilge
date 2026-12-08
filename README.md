@@ -44,8 +44,8 @@
   <a href="https://github.com/michael-denyer/pstack-claude/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-3.svg" width="32%" alt="michael-denyer/pstack-claude"/></a>
 </p>
 <p align="center">
-  <a href="https://github.com/sftwrdotdev/Markpad/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-4.svg" width="32%" alt="sftwrdotdev/Markpad"/></a>
-  <a href="https://github.com/obielin/skillshield/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-5.svg" width="32%" alt="obielin/skillshield"/></a>
-  <a href="https://github.com/MustacheCase/zanadir/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-6.svg" width="32%" alt="MustacheCase/zanadir"/></a>
+  <a href="https://github.com/samanhappy/mcphub/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-4.svg" width="32%" alt="samanhappy/mcphub"/></a>
+  <a href="https://github.com/sftwrdotdev/Markpad/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-5.svg" width="32%" alt="sftwrdotdev/Markpad"/></a>
+  <a href="https://github.com/obielin/skillshield/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-6.svg" width="32%" alt="obielin/skillshield"/></a>
 </p>
 <!-- projects:end -->

@@ -40,12 +40,12 @@
 <!-- projects:start -->
 <p align="center">
   <a href="https://github.com/thedotmack/claude-mem/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-1.svg" width="32%" alt="thedotmack/claude-mem"/></a>
-  <a href="https://github.com/michael-denyer/pstack-claude/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-2.svg" width="32%" alt="michael-denyer/pstack-claude"/></a>
-  <a href="https://github.com/sftwrdotdev/Markpad/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-3.svg" width="32%" alt="sftwrdotdev/Markpad"/></a>
+  <a href="https://github.com/invoke-ai/InvokeAI/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-2.svg" width="32%" alt="invoke-ai/InvokeAI"/></a>
+  <a href="https://github.com/michael-denyer/pstack-claude/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-3.svg" width="32%" alt="michael-denyer/pstack-claude"/></a>
 </p>
 <p align="center">
-  <a href="https://github.com/obielin/skillshield/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-4.svg" width="32%" alt="obielin/skillshield"/></a>
-  <a href="https://github.com/MustacheCase/zanadir/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-5.svg" width="32%" alt="MustacheCase/zanadir"/></a>
-  <a href="https://github.com/Bokuchi-Editor/bokuchi/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-6.svg" width="32%" alt="Bokuchi-Editor/bokuchi"/></a>
+  <a href="https://github.com/sftwrdotdev/Markpad/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-4.svg" width="32%" alt="sftwrdotdev/Markpad"/></a>
+  <a href="https://github.com/obielin/skillshield/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-5.svg" width="32%" alt="obielin/skillshield"/></a>
+  <a href="https://github.com/MustacheCase/zanadir/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-6.svg" width="32%" alt="MustacheCase/zanadir"/></a>
 </p>
 <!-- projects:end -->

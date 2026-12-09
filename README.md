@@ -44,8 +44,8 @@
   <a href="https://github.com/invoke-ai/InvokeAI/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-invoke-ai--InvokeAI.svg" width="32%" alt="invoke-ai/InvokeAI"/></a>
 </p>
 <p align="center">
+  <a href="https://github.com/tradermonty/claude-trading-skills/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-tradermonty--claude-trading-skills.svg" width="32%" alt="tradermonty/claude-trading-skills"/></a>
   <a href="https://github.com/michael-denyer/pstack-claude/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-michael-denyer--pstack-claude.svg" width="32%" alt="michael-denyer/pstack-claude"/></a>
   <a href="https://github.com/MAIF/shapash/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-MAIF--shapash.svg" width="32%" alt="MAIF/shapash"/></a>
-  <a href="https://github.com/samanhappy/mcphub/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-samanhappy--mcphub.svg" width="32%" alt="samanhappy/mcphub"/></a>
 </p>
 <!-- projects:end -->

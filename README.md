@@ -49,3 +49,7 @@
   <a href="https://github.com/MAIF/shapash/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-MAIF--shapash.svg" width="32%" alt="MAIF/shapash"/></a>
 </p>
 <!-- projects:end -->
+
+<p align="center">
+  <a href="https://github.com/search?q=author%3Aadembilge+-user%3Aadembilge+is%3Apr+is%3Apublic&type=pullrequests"><img src="./assets/see-all.svg" width="200" alt="See all pull requests"/></a>
+</p>

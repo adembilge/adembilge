@@ -23,17 +23,11 @@
   These days I'm mostly interested in agents and the software around them.
 </p>
 
-<br/>
-
 <picture><img src="./assets/title-stack.svg" alt="Tech Stack" width="100%"/></picture>
 
 <picture><img src="./assets/stack.svg" alt="Python, PyTorch, LangChain, FastAPI, PostgreSQL, Docker, Kubernetes, AWS" width="100%"/></picture>
 
-<br/>
-
 <picture><img src="./assets/stats.svg" alt="Contributions, stars, pull requests, issues, repositories contributed to, and streak" width="100%"/></picture>
-
-<br/>
 
 <picture><img src="./assets/title-projects.svg" alt="Top Projects I've Contributed To" width="100%"/></picture>
 
@@ -50,6 +44,6 @@
 </p>
 <!-- projects:end -->
 
-<p align="center">
-  <a href="https://github.com/search?q=author%3Aadembilge+-user%3Aadembilge+is%3Apr+is%3Apublic&type=pullrequests"><img src="./assets/see-all.svg" width="200" alt="See all pull requests"/></a>
+<p align="right">
+  <a href="https://github.com/search?q=author%3Aadembilge+-user%3Aadembilge+is%3Apr+is%3Apublic&type=pullrequests"><img src="./assets/see-all.svg" width="110" alt="See all pull requests"/></a>
 </p>

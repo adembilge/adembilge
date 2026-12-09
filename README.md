@@ -45,5 +45,5 @@
 <!-- projects:end -->
 
 <p align="right">
-  <a href="https://github.com/search?q=author%3Aadembilge+-user%3Aadembilge+is%3Apr+is%3Apublic&type=pullrequests"><img src="./assets/see-all-btn.svg" width="110" alt="See all pull requests"/></a>
+  <a href="https://github.com/search?q=author%3Aadembilge+is%3Apr+is%3Amerged+-user%3Aadembilge+-repo%3Aaydnalperen%2F412Mafia&type=pullrequests"><img src="./assets/see-all-btn.svg" width="110" alt="See all pull requests"/></a>
 </p>

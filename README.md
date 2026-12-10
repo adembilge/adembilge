@@ -35,12 +35,12 @@
 <p align="center">
   <a href="https://github.com/thedotmack/claude-mem/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-thedotmack--claude-mem.svg" width="32%" alt="thedotmack/claude-mem"/></a>
   <a href="https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-career-ops-hq--career-ops.svg" width="32%" alt="career-ops-hq/career-ops"/></a>
-  <a href="https://github.com/invoke-ai/InvokeAI/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-invoke-ai--InvokeAI.svg" width="32%" alt="invoke-ai/InvokeAI"/></a>
+  <a href="https://github.com/Imbad0202/academic-research-skills/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-Imbad0202--academic-research-skills.svg" width="32%" alt="Imbad0202/academic-research-skills"/></a>
 </p>
 <p align="center">
-  <a href="https://github.com/tradermonty/claude-trading-skills/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-tradermonty--claude-trading-skills.svg" width="32%" alt="tradermonty/claude-trading-skills"/></a>
-  <a href="https://github.com/michael-denyer/pstack-claude/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-michael-denyer--pstack-claude.svg" width="32%" alt="michael-denyer/pstack-claude"/></a>
-  <a href="https://github.com/MAIF/shapash/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-MAIF--shapash.svg" width="32%" alt="MAIF/shapash"/></a>
+  <a href="https://github.com/invoke-ai/InvokeAI/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-invoke-ai--InvokeAI.svg" width="32%" alt="invoke-ai/InvokeAI"/></a>
+  <a href="https://github.com/chenhg5/cc-connect/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-chenhg5--cc-connect.svg" width="32%" alt="chenhg5/cc-connect"/></a>
+  <a href="https://github.com/Jeffallan/claude-skills/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-Jeffallan--claude-skills.svg" width="32%" alt="Jeffallan/claude-skills"/></a>
 </p>
 <!-- projects:end -->
 

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="300" height="112" viewBox="0 0 300 112" role="img" aria-label="invoke-ai/InvokeAI">
 <style>
 .ripple{opacity:0;animation:ripple 8s linear infinite}
-.light{animation:light 9s ease-in-out -4.5s infinite alternate}
+.light{animation:light 9s ease-in-out -6s infinite alternate}
 @keyframes ripple{0%{r:18px;opacity:0}15%{opacity:.22}100%{r:170px;opacity:0}}
 @keyframes light{to{transform:translate(-90px,-26px)}}
 </style>
@@ -15,7 +15,7 @@
 <g clip-path="url(#card)">
 <rect width="300" height="112" fill="url(#base)"/>
 <ellipse class="light" cx="270" cy="112" rx="130" ry="80" fill="url(#warm)"/>
-<circle cx="276" cy="104" r="18" fill="none" stroke="#cfae72" class="ripple" style="animation-delay:-2.1s"/><circle cx="276" cy="104" r="18" fill="none" stroke="#cfae72" class="ripple" style="animation-delay:-4.1s"/><circle cx="276" cy="104" r="18" fill="none" stroke="#cfae72" class="ripple" style="animation-delay:-6.1s"/><circle cx="276" cy="104" r="18" fill="none" stroke="#cfae72" class="ripple" style="animation-delay:-8.1s"/>
+<circle cx="276" cy="104" r="18" fill="none" stroke="#cfae72" class="ripple" style="animation-delay:-2.8s"/><circle cx="276" cy="104" r="18" fill="none" stroke="#cfae72" class="ripple" style="animation-delay:-4.8s"/><circle cx="276" cy="104" r="18" fill="none" stroke="#cfae72" class="ripple" style="animation-delay:-6.8s"/><circle cx="276" cy="104" r="18" fill="none" stroke="#cfae72" class="ripple" style="animation-delay:-8.8s"/>
 </g>
 <rect x=".75" y=".75" width="298.5" height="110.5" rx="14" fill="none" stroke="url(#rim)" stroke-width="1.2"/>
 <image x="17" y="17" width="26" height="26" clip-path="url(#av)" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAADI0lEQVR4nOzaQUgUXxwH8N97b/64I39dxYMoRgkegjqkB+1QXTx0SbJAQYOCEEzoYiUdxDAksBKCqFMGQeWCQmpG0cEOlVArpOSlQwdDcWkv7SbsFjuzL2aXNyG6beSOO7v7/Y2H+c0Dd/nw+733Zma1NbOCEKmDqxMAAQhAAAIQgAAEIAABCEAAAhCAAAQgAAEIQAACEIAABCAAAQhAAAIQgAAEoGwAaeok82EYFAyoxMmorCYhVJJDQMEAHTv4n8ocjNmPsfIKtFj+tZh9tHaY9Y0qyVws+NmUj+cDUH2jbGmXKstYSOJTPpUQWixLLQYgAG0PiDn3K9e1lfTLvF4sH70wautUvinGH/DhflG4y3w0woYuCYc/xK2rWEkpdV8wVbZFrK2wmQm+OM8nx+SJzri6vCH2HZB//idE5NHVWW61WNqIxej8KTE/xz26vPPYbGiSTn1SjgIR0XqY2pq1YICVlcvpOaPEqwawiiVXsRIv9Q5YHRT6xkYGs/xl3AhEREePy0PN1gQ0My7ev2HqMlos0WLJv68BOnlEi0ZYzR458cooKrJHCryCEhVERJVV1H3RKqLVZXb3uiu+kruAiKizK76/wTLyjYrPn9RVANlAmkZXbppCkGnSUJ9mGGoAQEkgIqrbSx1d1oq29IGNjXJM0r8nafv4+cPaFq0uM71YPnltVFapgQKvoGQFEVGRh/qHrSKKRti1y664R3MXEBE1HZYtbdZs/XaWv5xmaLENLaZu8elcu1ha4N4y+fC5UbNbDRR4BSUrKPGQiG7cM/8vleEQu3+b520FrYcp7WLU2RVPdYM6OcaG+jSPLs/0bP0kxI7TPXG9WCU5BPQ3TxSfvYtV71LJpjjbKhbnOV4cpnxxODBiaprM2yeKdly9Zfzbe7HaOvJ/SbmnfjrOB3sd3wq4uoLccAAIQNsD2ok5aMHPnJhpF/0sT4CmfGIHfmWAFstOizm4UTRN+h5SiZPhLSfOc7DFhCDnNrhoMbe0GIAABCAAAQhAAAIQgAAEIAABCEAAAhCAAAQgAAEIQAACEIAABCAAAQhAAHIW6NcAkq7M9dLbtswAAAAASUVORK5CYII="/>

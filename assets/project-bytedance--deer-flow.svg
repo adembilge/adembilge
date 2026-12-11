@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="300" height="112" viewBox="0 0 300 112" role="img" aria-label="bytedance/deer-flow">
+<style>
+.ripple{opacity:0;animation:ripple 8s linear infinite}
+.light{animation:light 9s ease-in-out -3s infinite alternate}
+@keyframes ripple{0%{r:18px;opacity:0}15%{opacity:.22}100%{r:170px;opacity:0}}
+@keyframes light{to{transform:translate(-90px,-26px)}}
+</style>
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#11131b"/><stop offset="1" stop-color="#08090d"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfae72" stop-opacity=".45"/><stop offset=".4" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#8fb0ff" stop-opacity=".3"/></linearGradient>
+<radialGradient id="warm"><stop offset="0" stop-color="#cfae72" stop-opacity=".2"/><stop offset="1" stop-color="#cfae72" stop-opacity="0"/></radialGradient>
+<clipPath id="card"><rect width="300" height="112" rx="14"/></clipPath>
+<clipPath id="av"><circle cx="30" cy="30" r="13"/></clipPath>
+</defs>
+<g clip-path="url(#card)">
+<rect width="300" height="112" fill="url(#base)"/>
+<ellipse class="light" cx="270" cy="112" rx="130" ry="80" fill="url(#warm)"/>
+<circle cx="276" cy="104" r="18" fill="none" stroke="#cfae72" class="ripple" style="animation-delay:-1.4s"/><circle cx="276" cy="104" r="18" fill="none" stroke="#cfae72" class="ripple" style="animation-delay:-3.4s"/><circle cx="276" cy="104" r="18" fill="none" stroke="#cfae72" class="ripple" style="animation-delay:-5.4s"/><circle cx="276" cy="104" r="18" fill="none" stroke="#cfae72" class="ripple" style="animation-delay:-7.4s"/>
+</g>
+<rect x=".75" y=".75" width="298.5" height="110.5" rx="14" fill="none" stroke="url(#rim)" stroke-width="1.2"/>
+<image x="17" y="17" width="26" height="26" clip-path="url(#av)" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAEUElEQVR4nOzdwWsjVRwH8F+lh+o2kxndThd1nCSoTdJqI1QJWpgiOaynbLA9eFoUhBX8Azx4WPDiYVk8CHoRth5kpYFNbj1UyGAsIQRstTbtIpvGWq3Z7c6067o9FCKvvFdi2K3bpjPJTr6/H0PmTd4hfZ/mzet03rzeer1OiPbFY2IHAAAAAAAAAAAAAAAAAHAPoFfsIB4+ftj4LdFDPf2aT8ppkt8WxwHgEsDWvXtvXL+9dZEXFzSfNKtJflPzSXlN8v/NjwPAKYCmiK3f2WHbR0S0R0QlzSfNaZL/O80nFTTJvysqAsAZgMZg7Rlfv7PDto+JiDV+4cUnn8qcfvyJb19/RtsUFe97Ep7O/hwT+4gTiT4imrh+e+uz+Y31Py8V58uXivNfNIsdxHR26cfp7NKm/rSUmXj1uezokJqPhQeP1KchD80w3z64LwDPM9U/di5MZ5cu8D4tPzqk5mJh1RwdUgux8OChfRryaNn74LcO3p9YXK2xjXifxkDmOEgpFh7cA4BzAM3J+rTE4motwUFY95Q3xrSZ5JsvfINvx9G/Ha3+JdxPRGfN0vpXi6u1uDgIAPcAEC0GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKDrAK7dqI6VLft5Ue7E/4h5KsqW3b9ibSeKf91Mbtz95xwRyamQ/m5EkX8VdQBwggC8wcfLlm2sWNsTRDTW7jbwNEDZsvtWrO14Q4OPd9rP7EmAz39afq9Yu/UOb/C+DvyI3gYo1m59SkQDooxR0CMyCgIAAAAAAAA4B/DLmjUyY1YCotzlsR+ujoKWq/bbabNyMW1WFqK6nIkGFDOqy4XhgLILABcAGiK2XLXZdnCDb1SXcxykNBxQ9gDgLEBj7t/gu1y1zzaAzE0awRwRmVNGcEFUBIAzAM3BQM6lzQq7OEZps2I/O3BqJh5Vv54ygnlRCSfhY5yEj5ny7zfvvp82K5+IAwBwF8DTAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADw8ACvqafZBI2SKOPGrKPdmNVyfPhy9DIRXS5btszmhvE5YgkiGhF1AOAggMiIItsRRc6kSM/wecBn2JOAr92oGuyVP8cZAE4BNEcqpLPHx19NhfSrHCTAQZLs/tR2TOjrKoDmTIX0NSK6kgrpV/iU1vGw4t98QHUAnDRAY0QUeTeiyHOijFFQC6MgDEPbPAx9lLLVLujg8fVscQdxEADOAbC5XIXRIXUWCzi4s4BDpyxh8v2kEfxSFLwO0AmL+KwQUW7SCJrsdcoIbrbhM7gPcD458sr55EvtmBS31tTgax5t8P1frEMAXGt8Nh1yljf4rIcb/H8XcvsPgNPJ5gJPGsG34lE1pw2c8uLk7M5eynA4oJjDAUUUvRItLebZU6/XxT6Ws23DcrYAOAYALkV46FIEAAAAAAAAAAAAAEB3Avw7APJ3XXr8LjFIAAAAAElFTkSuQmCC"/>
+<circle cx="30" cy="30" r="14" fill="none" stroke="#cfae72" stroke-opacity=".7"/>
+<text x="52" y="34" fill="#c9c5bb" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5">bytedance</text>
+<text x="283" y="34" text-anchor="end" fill="#f5f1e8" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12"><tspan fill="#f0d9a8">★</tspan> 86.4k</text>
+<text x="17" y="69" fill="#f5f1e8" font-family="'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="21">deer-flow</text>
+<circle cx="21" cy="91" r="4" fill="#3572A5"/><text x="32" y="95" fill="#c9c5bb" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11">Python</text>
+<text x="283" y="95" text-anchor="end" fill="#f0d9a8" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" letter-spacing="1.6">1 MERGED</text>
+</svg>

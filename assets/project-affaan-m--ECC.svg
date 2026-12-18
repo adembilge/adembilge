@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="300" height="112" viewBox="0 0 300 112" role="img" aria-label="affaan-m/ECC">
+<style>
+.ripple{opacity:0;animation:ripple 8s linear infinite}
+.light{animation:light 9s ease-in-out -0s infinite alternate}
+@keyframes ripple{0%{r:18px;opacity:0}15%{opacity:.22}100%{r:170px;opacity:0}}
+@keyframes light{to{transform:translate(-90px,-26px)}}
+</style>
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#11131b"/><stop offset="1" stop-color="#08090d"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfae72" stop-opacity=".45"/><stop offset=".4" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#8fb0ff" stop-opacity=".3"/></linearGradient>
+<radialGradient id="warm"><stop offset="0" stop-color="#cfae72" stop-opacity=".2"/><stop offset="1" stop-color="#cfae72" stop-opacity="0"/></radialGradient>
+<clipPath id="card"><rect width="300" height="112" rx="14"/></clipPath>
+<clipPath id="av"><circle cx="30" cy="30" r="13"/></clipPath>
+</defs>
+<g clip-path="url(#card)">
+<rect width="300" height="112" fill="url(#base)"/>
+<ellipse class="light" cx="270" cy="112" rx="130" ry="80" fill="url(#warm)"/>
+<circle cx="276" cy="104" r="18" fill="none" stroke="#cfae72" class="ripple" style="animation-delay:-0.0s"/><circle cx="276" cy="104" r="18" fill="none" stroke="#cfae72" class="ripple" style="animation-delay:-2.0s"/><circle cx="276" cy="104" r="18" fill="none" stroke="#cfae72" class="ripple" style="animation-delay:-4.0s"/><circle cx="276" cy="104" r="18" fill="none" stroke="#cfae72" class="ripple" style="animation-delay:-6.0s"/>
+</g>
+<rect x=".75" y=".75" width="298.5" height="110.5" rx="14" fill="none" stroke="url(#rim)" stroke-width="1.2"/>
+<image x="17" y="17" width="26" height="26" clip-path="url(#av)" href="data:image/jpeg;base64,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"/>
+<circle cx="30" cy="30" r="14" fill="none" stroke="#cfae72" stroke-opacity=".7"/>
+<text x="52" y="34" fill="#c9c5bb" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5">affaan-m</text>
+<text x="283" y="34" text-anchor="end" fill="#f5f1e8" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12"><tspan fill="#f0d9a8">★</tspan> 324.5k</text>
+<text x="17" y="69" fill="#f5f1e8" font-family="'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="21">ECC</text>
+<circle cx="21" cy="91" r="4" fill="#f1e05a"/><text x="32" y="95" fill="#c9c5bb" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11">JavaScript</text>
+<text x="283" y="95" text-anchor="end" fill="#f0d9a8" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" letter-spacing="1.6">1 MERGED</text>
+</svg>

@@ -40,7 +40,7 @@
 <p align="center">
   <a href="https://github.com/bytedance/deer-flow/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-bytedance--deer-flow.svg" width="32%" alt="bytedance/deer-flow"/></a>
   <a href="https://github.com/Imbad0202/academic-research-skills/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-Imbad0202--academic-research-skills.svg" width="32%" alt="Imbad0202/academic-research-skills"/></a>
-  <a href="https://github.com/invoke-ai/InvokeAI/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-invoke-ai--InvokeAI.svg" width="32%" alt="invoke-ai/InvokeAI"/></a>
+  <a href="https://github.com/DeusData/codebase-memory-mcp/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-DeusData--codebase-memory-mcp.svg" width="32%" alt="DeusData/codebase-memory-mcp"/></a>
 </p>
 <!-- projects:end -->
 

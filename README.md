@@ -42,6 +42,11 @@
   <a href="https://github.com/Imbad0202/academic-research-skills/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-Imbad0202--academic-research-skills.svg" width="32%" alt="Imbad0202/academic-research-skills"/></a>
   <a href="https://github.com/DeusData/codebase-memory-mcp/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-DeusData--codebase-memory-mcp.svg" width="32%" alt="DeusData/codebase-memory-mcp"/></a>
 </p>
+<p align="center">
+  <a href="https://github.com/invoke-ai/InvokeAI/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-invoke-ai--InvokeAI.svg" width="32%" alt="invoke-ai/InvokeAI"/></a>
+  <a href="https://github.com/chenhg5/cc-connect/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-chenhg5--cc-connect.svg" width="32%" alt="chenhg5/cc-connect"/></a>
+  <a href="https://github.com/yusufkaraaslan/Skill_Seekers/pulls?q=is%3Apr+is%3Amerged+author%3Aadembilge"><img src="./assets/project-yusufkaraaslan--Skill_Seekers.svg" width="32%" alt="yusufkaraaslan/Skill_Seekers"/></a>
+</p>
 <!-- projects:end -->
 
 <p align="right">

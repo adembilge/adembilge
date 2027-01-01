@@ -112,7 +112,7 @@ async function collect() {
   };
 }
 
-// The six largest public repositories (by stars) with a merged pull request from this account.
+// The nine largest public repositories (by stars) with a merged pull request from this account.
 async function topProjects() {
   const repos = new Map();
   let after = null;
@@ -133,7 +133,7 @@ async function topProjects() {
     }
     after = search.pageInfo.hasNextPage ? search.pageInfo.endCursor : null;
   } while (after);
-  return [...repos.values()].sort((a, b) => b.stargazerCount - a.stargazerCount).slice(0, 6);
+  return [...repos.values()].sort((a, b) => b.stargazerCount - a.stargazerCount).slice(0, 9);
 }
 
 const fmt = (n) => n.toLocaleString('en-US');
@@ -399,11 +399,11 @@ ${lang ? `<circle cx="21" cy="91" r="4" fill="${lang.color || C.weak}"/><text x=
 // Named after the repository: browsers cache images by path, so a reused name would show the old card.
 const cardFile = (r) => `project-${r.nameWithOwner.replace('/', '--')}.svg`;
 
-// Two rows of three cards, written between the markers in README.md.
+// Three rows of three cards, written between the markers in README.md.
 function grid(list) {
   const cell = (r) => `  <a href="https://github.com/${r.nameWithOwner}/pulls?q=is%3Apr+is%3Amerged+author%3A${LOGIN}"><img src="./assets/${cardFile(r)}" width="32%" alt="${r.nameWithOwner}"/></a>`;
   const cells = list.map(cell);
-  const rows = [cells.slice(0, 3), cells.slice(3, 6)].filter((row) => row.length);
+  const rows = [cells.slice(0, 3), cells.slice(3, 6), cells.slice(6, 9)].filter((row) => row.length);
   return rows.map((row) => `<p align="center">\n${row.join('\n')}\n</p>`).join('\n');
 }
 
